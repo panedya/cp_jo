@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Commercial Partnership Structure — EDP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-600: #0F6E56; --teal-800: #085041; --teal-border: #1D9E75;
+    --purple-50: #EEEDFE; --purple-100: #CECBF6; --purple-600: #534AB7; --purple-800: #3C3489; --purple-900: #26215C; --purple-border: #7F77DD;
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53; --blue-border: #378ADD;
+    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-600: #854F0B; --amber-800: #633806; --amber-900: #412402; --amber-border: #EF9F27;
+    --gray-50: #F7F6F2; --gray-100: #EEECEA; --gray-200: #D3D1C7; --gray-600: #5F5E5A; --gray-800: #2C2C2A;
+    --text-primary: #1a1a18; --text-secondary: #5F5E5A; --text-tertiary: #888780;
+    --bg: #F4F2EE; --surface: #FFFFFF; --surface-alt: #EEECEA;
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+    --border: 0.5px solid rgba(0,0,0,0.1);
+    --font: 'DM Sans', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  .header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid rgba(0,0,0,0.12); }
+  .confidential-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FEF2C7; color: #854F0B;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px; border: 0.5px solid #EF9F27;
+    margin-bottom: 12px;
+  }
+  .header-title { font-size: 22px; font-weight: 500; color: var(--text-primary); line-height: 1.2; }
+  .header-sub { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-tertiary); margin: 0 0 10px;
+  }
+
+  /* Card */
+  .card { background: var(--surface); border-radius: var(--radius-lg); border: var(--border); padding: 1.25rem; }
+
+  /* Config sliders */
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
+  .config-item label { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .dynamic-pill { background: var(--blue-50); color: var(--blue-600); font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 4px; border-radius: 2px;
+    background: var(--gray-200); outline: none; cursor: pointer;
+    margin-bottom: 6px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--text-primary); cursor: pointer;
+    border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--text-primary); cursor: pointer;
+    border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .slider-row { display: flex; justify-content: space-between; align-items: center; }
+  .slider-min { font-size: 10px; color: var(--text-tertiary); }
+  .slider-val { font-size: 13px; font-weight: 500; color: var(--text-primary); font-family: var(--font-mono); }
+
+  /* Reference strip */
+  .ref-strip { display: flex; gap: 10px; margin: 1rem 0 1.5rem; }
+  .ref-item { flex: 1; background: var(--surface-alt); border-radius: var(--radius-md); padding: 0.625rem 0.875rem; }
+  .ref-item-label { font-size: 10px; color: var(--text-tertiary); margin-bottom: 3px; }
+  .ref-item-value { font-size: 14px; font-weight: 500; color: var(--text-secondary); font-family: var(--font-mono); }
+  .ref-item-value.strong { color: var(--text-primary); }
+
+  /* Financial benefit cards */
+  .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+  .fin-card { border-radius: var(--radius-lg); border: 2px solid; padding: 1.375rem; }
+  .fin-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .fin-card-header-title { font-size: 13px; font-weight: 500; flex: 1; }
+  .fixed-pill { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .fin-pct { font-size: 40px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
+  .fin-pct-sub { font-size: 11px; margin-bottom: 14px; }
+  .fin-divider { border: none; border-top: 0.5px solid; margin-bottom: 10px; }
+  .fin-idr { font-size: 18px; font-weight: 500; margin-bottom: 2px; }
+  .fin-idr span { font-size: 11px; font-weight: 400; }
+  .fin-note { font-size: 11px; }
+
+  /* Drawer */
+  .drawer { margin-bottom: 1.5rem; }
+  .drawer-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--surface-alt);
+    border-radius: var(--radius-md); border: 0.5px dashed rgba(0,0,0,0.15);
+    cursor: pointer; user-select: none; transition: background 0.15s;
+  }
+  .drawer-bar:hover { background: var(--gray-200); }
+  .drawer-bar-left { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+  .drawer-bar-right { font-size: 11px; color: var(--text-tertiary); }
+  .drawer-chevron { transition: transform 0.2s; font-size: 14px; color: var(--text-tertiary); }
+  .drawer-chevron.open { transform: rotate(90deg); }
+  .drawer-content {
+    display: none; background: var(--surface); border: var(--border);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    border-top: none; overflow: hidden;
+  }
+  .drawer-content.open { display: block; }
+  .drawer-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 0.5px solid rgba(0,0,0,0.06); }
+  .drawer-row:last-child { border-bottom: none; }
+  .drawer-row-label { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+  .drawer-row-value { font-size: 13px; font-weight: 500; color: var(--text-primary); font-family: var(--font-mono); }
+
+  /* Programme delivery */
+  .deliver-strip { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+  .deliver-item { flex: 1; background: var(--surface); border: var(--border); border-radius: var(--radius-md); padding: 0.875rem 0.75rem; text-align: center; }
+  .deliver-num { font-size: 28px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; line-height: 1; }
+  .deliver-num.unlimited { font-size: 18px; padding-top: 5px; }
+  .deliver-lbl { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+  .deliver-sub { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+
+  /* Opportunity cards */
+  .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .opp-card { border-radius: var(--radius-lg); border: 2px solid; padding: 1.125rem; }
+  .opp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .opp-icon { width: 34px; height: 34px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+  .opp-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .opp-tag { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; display: inline-block; }
+  .opp-amount { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .opp-amount span { font-size: 12px; font-weight: 400; }
+  .opp-desc { font-size: 11px; line-height: 1.45; }
+
+  /* Exclusive badge */
+  .exclusive-badge { background: var(--amber-50); color: var(--amber-800); font-size: 10px; font-weight: 500; padding: 2px 10px; border-radius: 20px; border: 0.5px solid var(--amber-border); }
+
+  /* Section header row */
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+  /* Footer */
+  .footer { margin-top: 2rem; padding-top: 1rem; border-top: 0.5px solid rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .footer-note { font-size: 11px; color: var(--text-tertiary); font-style: italic; }
+  .footer-date { font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono); }
+
+  .gap { margin-bottom: 1.5rem; }
+  .gap-sm { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="confidential-badge">
+      <i class="ti ti-lock" style="font-size:11px;"></i>
+      Internal · Confidential
+    </div>
+    <h1 class="header-title">Commercial Partnership Structure</h1>
+    <p class="header-sub">Employability Development Programme</p>
+  </div>
+
+  <!-- Configuration -->
+  <p class="section-label">Configuration</p>
+  <div class="card gap">
+    <div class="config-grid">
+      <div class="config-item">
+        <label>Students per cohort <span class="dynamic-pill">dynamic</span></label>
+        <input type="range" id="students" min="200" max="600" value="200" step="10" />
+        <div class="slider-row">
+          <span class="slider-min">Min 200</span>
+          <span class="slider-val" id="students-val">200</span>
+        </div>
+      </div>
+      <div class="config-item">
+        <label>Cohorts per year <span class="dynamic-pill">dynamic</span></label>
+        <input type="range" id="cohorts" min="1" max="4" value="1" step="1" />
+        <div class="slider-row">
+          <span class="slider-min">Min 1</span>
+          <span class="slider-val" id="cohorts-val">1</span>
+        </div>
+      </div>
+      <div class="config-item">
+        <label>Price per student (IDR) <span class="dynamic-pill">dynamic</span></label>
+        <input type="range" id="price" min="2900000" max="6000000" value="2900000" step="100000" />
+        <div class="slider-row">
+          <span class="slider-min">Min 2,900,000</span>
+          <span class="slider-val" id="price-val">2,900,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference strip -->
+  <div class="ref-strip">
+    <div class="ref-item">
+      <p class="ref-item-label">Gross transaction value (GTV)</p>
+      <p class="ref-item-value" id="gtv">IDR 580,000,000</p>
+    </div>
+    <div class="ref-item">
+      <p class="ref-item-label">Net base (after 11% PPN)</p>
+      <p class="ref-item-value" id="netbase">IDR 522,522,523</p>
+    </div>
+    <div class="ref-item">
+      <p class="ref-item-label">Profit pool (25% of net base)</p>
+      <p class="ref-item-value" id="profitpool">IDR 130,630,631</p>
+    </div>
+    <div class="ref-item">
+      <p class="ref-item-label">Total university value retained</p>
+      <p class="ref-item-value strong" id="totalretained">IDR 58,783,784</p>
+    </div>
+  </div>
+
+  <!-- Financial Benefit -->
+  <p class="section-label">University financial benefit</p>
+  <div class="fin-grid gap-sm">
+
+    <div class="fin-card" style="background:var(--teal-50); border-color:var(--teal-border);">
+      <div class="fin-card-header">
+        <i class="ti ti-building-bank" style="font-size:16px; color:var(--teal-600);"></i>
+        <span class="fin-card-header-title" style="color:var(--teal-600);">Partnership incentive</span>
+        <span class="fixed-pill" style="background:var(--teal-100); color:var(--teal-800);">fixed</span>
+      </div>
+      <p class="fin-pct" style="color:var(--teal-800);">25%</p>
+      <p class="fin-pct-sub" style="color:var(--teal-600);">of profit pool · permanently retained by university</p>
+      <hr class="fin-divider" style="border-color:rgba(15,110,86,0.2);" />
+      <p class="fin-idr" style="color:var(--teal-800);" id="pi-idr">IDR 32,657,658 <span style="color:var(--teal-600);">/ year</span></p>
+      <p class="fin-note" style="color:var(--teal-600);">University revenue line · recurring annually</p>
+    </div>
+
+    <div class="fin-card" style="background:var(--purple-50); border-color:var(--purple-border);">
+      <div class="fin-card-header">
+        <i class="ti ti-home-2" style="font-size:16px; color:var(--purple-600);"></i>
+        <span class="fin-card-header-title" style="color:var(--purple-600);">Joint office budget</span>
+        <span class="fixed-pill" style="background:var(--purple-100); color:var(--purple-900);">fixed</span>
+      </div>
+      <p class="fin-pct" style="color:var(--purple-800);">20%</p>
+      <p class="fin-pct-sub" style="color:var(--purple-600);">of profit pool · funds on-campus L&D infrastructure</p>
+      <hr class="fin-divider" style="border-color:rgba(83,74,183,0.2);" />
+      <p class="fin-idr" style="color:var(--purple-800);" id="jo-idr">IDR 26,126,126 <span style="color:var(--purple-600);">/ year</span></p>
+      <p class="fin-note" style="color:var(--purple-600);">Zero cost to university · staffed & operational</p>
+    </div>
+
+  </div>
+
+  <!-- Drawer -->
+  <div class="drawer">
+    <div class="drawer-bar" onclick="toggleDrawer()">
+      <div class="drawer-bar-left">
+        <i class="ti ti-chevron-right drawer-chevron" id="drawer-chevron"></i>
+        Joint office breakdown — click to expand
+      </div>
+      <span class="drawer-bar-right">Campus lead · Consultant · Ops budget</span>
+    </div>
+    <div class="drawer-content" id="drawer-content">
+      <div class="drawer-row">
+        <span class="drawer-row-label"><i class="ti ti-user" style="font-size:14px; color:var(--text-tertiary);"></i> Campus Programme Lead</span>
+        <span class="drawer-row-value" id="jo-lead">IDR 12,801,802</span>
+      </div>
+      <div class="drawer-row">
+        <span class="drawer-row-label"><i class="ti ti-user" style="font-size:14px; color:var(--text-tertiary);"></i> Campus Programme Consultant</span>
+        <span class="drawer-row-value" id="jo-consultant">IDR 12,801,802</span>
+      </div>
+      <div class="drawer-row">
+        <span class="drawer-row-label"><i class="ti ti-tool" style="font-size:14px; color:var(--text-tertiary);"></i> Office Operational Budget</span>
+        <span class="drawer-row-value" id="jo-ops">IDR 522,523</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programme Delivery -->
+  <p class="section-label">Programme delivery</p>
+  <div class="deliver-strip">
+    <div class="deliver-item">
+      <p class="deliver-num">5</p>
+      <p class="deliver-lbl">Skill Drill sessions</p>
+      <p class="deliver-sub">120 min · on campus</p>
+    </div>
+    <div class="deliver-item">
+      <p class="deliver-num">5</p>
+      <p class="deliver-lbl">Bonus online sessions</p>
+      <p class="deliver-sub">Mentoring · workshops</p>
+    </div>
+    <div class="deliver-item">
+      <p class="deliver-num unlimited">Unlimited</p>
+      <p class="deliver-lbl">Microlearning access</p>
+      <p class="deliver-sub">Lifetime · self-paced</p>
+    </div>
+    <div class="deliver-item">
+      <p class="deliver-num" id="ies-count">200</p>
+      <p class="deliver-lbl">Students with IES</p>
+      <p class="deliver-sub">+ Skill Card · verified</p>
+    </div>
+  </div>
+
+  <!-- Paid Community Opportunities -->
+  <div class="section-header">
+    <p class="section-label" style="margin:0;">Paid community opportunities</p>
+    <span class="exclusive-badge">Exclusive to this programme</span>
+  </div>
+  <div class="opp-grid">
+
+    <div class="opp-card" style="background:var(--teal-50); border-color:var(--teal-border);">
+      <div class="opp-header">
+        <div class="opp-icon" style="background:var(--teal-100);"><i class="ti ti-run" style="color:var(--teal-800);"></i></div>
+        <div>
+          <p class="opp-title" style="color:var(--teal-800);">Student intern runners</p>
+          <span class="opp-tag" style="background:var(--teal-100); color:var(--teal-800);">Up to 10 positions</span>
+        </div>
+      </div>
+      <p class="opp-amount" style="color:var(--teal-800);">Up to IDR 150,000<span style="color:var(--teal-600);"> / session</span></p>
+      <p class="opp-desc" style="color:var(--teal-600);">Hands-on event management experience across all 5 Skill Drill sessions</p>
+    </div>
+
+    <div class="opp-card" style="background:var(--purple-50); border-color:var(--purple-border);">
+      <div class="opp-header">
+        <div class="opp-icon" style="background:var(--purple-100);"><i class="ti ti-award" style="color:var(--purple-800);"></i></div>
+        <div>
+          <p class="opp-title" style="color:var(--purple-800);">Student ambassadors</p>
+          <span class="opp-tag" style="background:var(--purple-100); color:var(--purple-900);">Up to 5 positions</span>
+        </div>
+      </div>
+      <p class="opp-amount" style="color:var(--purple-800);">Up to IDR 200,000<span style="color:var(--purple-600);"> / ambassador</span></p>
+      <p class="opp-desc" style="color:var(--purple-600);">Programme representation and peer engagement for the cohort cycle</p>
+    </div>
+
+    <div class="opp-card" style="background:var(--blue-50); border-color:var(--blue-border);">
+      <div class="opp-header">
+        <div class="opp-icon" style="background:var(--blue-100);"><i class="ti ti-chalkboard" style="color:var(--blue-800);"></i></div>
+        <div>
+          <p class="opp-title" style="color:var(--blue-800);">Facilitator roles</p>
+          <span class="opp-tag" style="background:var(--blue-100); color:var(--blue-900);">Up to 4 positions</span>
+        </div>
+      </div>
+      <p class="opp-amount" style="color:var(--blue-800);">Up to IDR 500,000<span style="color:var(--blue-600);"> / session</span></p>
+      <p class="opp-desc" style="color:var(--blue-600);">Academic staff or senior students · industry-standard facilitation exposure</p>
+    </div>
+
+    <div class="opp-card" style="background:var(--amber-50); border-color:var(--amber-border);">
+      <div class="opp-header">
+        <div class="opp-icon" style="background:var(--amber-100);"><i class="ti ti-school" style="color:var(--amber-800);"></i></div>
+        <div>
+          <p class="opp-title" style="color:var(--amber-800);">L&D budget — teaching team</p>
+          <span class="opp-tag" style="background:var(--amber-100); color:var(--amber-900);">Annual allocation</span>
+        </div>
+      </div>
+      <p class="opp-amount" style="color:var(--amber-800);">Up to IDR 30,000,000<span style="color:var(--amber-600);"> / year</span></p>
+      <p class="opp-desc" style="color:var(--amber-600);">Train the trainers + industry upskilling for associated teaching staff</p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-note" id="footer-note">All figures based on 200 students · 1 cohort · IDR 2,900,000 per student.</p>
+    <p class="footer-date" id="footer-date"></p>
+  </div>
+
+</div>
+
+<script>
+  const ppnRate = 11 / 111;
+  const piPct = 0.25;
+  const joPct = 0.20;
+  const profitPoolPct = 0.25;
+  const joLeadPct = 49 / 100;
+  const joConsultPct = 49 / 100;
+  const joOpsPct = 2 / 100;
+
+  function fmt(n) {
+    return 'IDR ' + Math.round(n).toLocaleString('id-ID');
+  }
+
+  function fmtPrice(n) {
+    return Math.round(n).toLocaleString('id-ID');
+  }
+
+  function calc() {
+    const students = parseInt(document.getElementById('students').value);
+    const cohorts = parseInt(document.getElementById('cohorts').value);
+    const price = parseInt(document.getElementById('price').value);
+
+    const gtv = students * cohorts * price;
+    const ppn = gtv * ppnRate;
+    const netBase = gtv - ppn;
+    const profitPool = netBase * profitPoolPct;
+    const pi = profitPool * piPct;
+    const jo = profitPool * joPct;
+    const totalRetained = pi + jo;
+    const joLead = jo * joLeadPct;
+    const joConsult = jo * joConsultPct;
+    const joOps = jo * joOpsPct;
+
+    document.getElementById('students-val').textContent = students.toLocaleString('id-ID');
+    document.getElementById('cohorts-val').textContent = cohorts;
+    document.getElementById('price-val').textContent = fmtPrice(price);
+
+    document.getElementById('gtv').textContent = fmt(gtv);
+    document.getElementById('netbase').textContent = fmt(netBase);
+    document.getElementById('profitpool').textContent = fmt(profitPool);
+    document.getElementById('totalretained').textContent = fmt(totalRetained);
+
+    document.getElementById('pi-idr').innerHTML = fmt(pi) + ' <span style="font-size:11px; font-weight:400; color:var(--teal-600);">/ year</span>';
+    document.getElementById('jo-idr').innerHTML = fmt(jo) + ' <span style="font-size:11px; font-weight:400; color:var(--purple-600);">/ year</span>';
+
+    document.getElementById('jo-lead').textContent = fmt(joLead);
+    document.getElementById('jo-consultant').textContent = fmt(joConsult);
+    document.getElementById('jo-ops').textContent = fmt(joOps);
+
+    document.getElementById('ies-count').textContent = (students * cohorts).toLocaleString('id-ID');
+
+    document.getElementById('footer-note').textContent =
+      `All figures based on ${students.toLocaleString('id-ID')} students · ${cohorts} cohort${cohorts > 1 ? 's' : ''} · IDR ${fmtPrice(price)} per student.`;
+  }
+
+  function toggleDrawer() {
+    const content = document.getElementById('drawer-content');
+    const chevron = document.getElementById('drawer-chevron');
+    content.classList.toggle('open');
+    chevron.classList.toggle('open');
+  }
+
+  ['students', 'cohorts', 'price'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+
+  const now = new Date();
+  document.getElementById('footer-date').textContent =
+    now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  calc();
+</script>
+</body>
+</html>
